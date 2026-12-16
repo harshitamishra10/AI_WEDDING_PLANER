@@ -1,17 +1,9 @@
 import { Menu } from "lucide-react";
 import logo from "../../assets/logo/WEDAI.jpg";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 
 const Navbar = () => {
-    const token = localStorage.getItem("token");
-    const navigate = useNavigate();
-
-const handleLogout = () => {
-  localStorage.removeItem("token");
-  localStorage.removeItem("user"); // Agar user save kiya hai to
-  navigate("/login");
-};
   return (
     <header className="fixed top-0 left-0 z-50 w-full bg-[#F7F3EC]/95 backdrop-blur-md border-b border-[#ece5d8]">
       {/* <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-8"> */}
@@ -78,34 +70,7 @@ const handleLogout = () => {
         </nav>
        
         {/* Buttons */}
-<div className="hidden lg:flex items-center gap-3">
-
-  {!token ? (
-    <>
-      <Link
-        to="/login"
-        className="text-[#444] uppercase tracking-[2px] hover:text-[#C8A96A] transition"
-      >
-        Sign In
-      </Link>
-
-      <Link
-        to="/register"
-        className="rounded-full border border-[#C8A96A] px-6 py-3 uppercase tracking-[2px] text-[#444] hover:bg-[#C8A96A] hover:text-white transition"
-      >
-        Register
-      </Link>
-    </>
-  ) : (
-    <button
-      onClick={handleLogout}
-      className="rounded-full border border-[#C8A96A] px-6 py-3 uppercase tracking-[2px] text-[#444] hover:bg-[#C8A96A] hover:text-white transition"
-    >
-      Logout
-    </button>
-  )}
-
-</div>
+        <div className="hidden lg:flex items-center gap-3" />
 
         {/* Mobile Icon */}
         <button className="lg:hidden">
